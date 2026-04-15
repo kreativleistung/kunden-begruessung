@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Begrüßung</title>
+
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* Eingabebereich */
+  #eingabe {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f6f8;
+  }
+
+  .karte {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  }
+
+  input, button {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    margin-top: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    background: #0067b8;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Vollbild */
+  #fullscreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-image: url("begruessung.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Heller Overlay */
+  #overlay {
+    height: 100%;
+    background: rgba(0,0,0,0.25); /* heller als vorher */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* nach links */
+    padding-left: 8vw;          /* Abstand von links */
+  }
+
+  #nameGross {
+    color: white;
+    font-size: 56px;
+    max-width: 60%;
+    line-height: 1.3;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Eingabe -->
+<div id="eingabe">
+  <div class="karte">
+    <h1>Herzlich willkommen</h1>
+    <input id="name" placeholder="Name eingeben">
+    <button onclick="anzeigen()">Beratung starten</button>
+  </div>
+</div>
+
+<!-- Vollbildanzeige -->
+<div id="fullscreen" onclick="schliessen()">
+  <div id="overlay">
+    <div id="nameGross"></div>
+  </div>
+</div>
+
+<script>
+  function anzeigen() {
+    const name = document.getElementById("name").value;
+    document.getElementById("nameGross").textContent =
+      "Herzlich willkommen, " + name;
+    document.getElementById("eingabe").style.display = "none";
+    document.getElementById("fullscreen").style.display = "block";
+  }
+
+  function schliessen() {
+    window.close(); // schließt App/Tab
+  }
+</script>
+
+</body>
+</html>
